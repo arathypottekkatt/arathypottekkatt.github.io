@@ -134,57 +134,79 @@ footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.9rem}
 .rv.in{opacity:1;transform:none}
 
 
-/* ===== PROJECTS: visual portfolio grid ===== */
-#work{position:relative}
-.project-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.25rem}
-.project-kicker{display:inline-flex;align-items:center;gap:.6rem;color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.8rem}
-.project-kicker:before{content:"";width:26px;height:2px;background:var(--hi)}
-.project-heading h2{margin-bottom:.65rem}
-.project-intro{max-width:48ch;color:var(--muted)}
-.project-total{font:700 clamp(2rem,5vw,3.5rem)/1 var(--display);color:var(--accent);white-space:nowrap}
-.project-total small{display:block;font:500 .78rem var(--body);color:var(--muted);text-align:right;margin-top:.5rem}
-.project-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.35rem}
-.project-card{grid-column:span 6;min-width:0;position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .35s ease,border-color .3s,box-shadow .35s}
-.project-card:nth-child(1),.project-card:nth-child(4),.project-card:nth-child(7){grid-column:span 7}
-.project-card:nth-child(2),.project-card:nth-child(3),.project-card:nth-child(5),.project-card:nth-child(6),.project-card:nth-child(8){grid-column:span 5}
-.project-card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 22px 50px -32px rgba(20,33,61,.55)}
-.project-visual{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--project-a),var(--project-b))}
-.project-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,30,.02) 45%,rgba(8,14,30,.35));pointer-events:none}
-.project-visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.project-card:hover .project-visual img{transform:scale(1.055)}
+/* ===== PROJECTS: interactive visual bento gallery ===== */
+#work{position:relative;isolation:isolate;padding-block:clamp(4.5rem,8vw,7rem)}
+#work:before{content:"";position:absolute;z-index:-1;inset:4% -4vw 0;border-radius:34px;background:radial-gradient(ellipse at 8% 12%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 42%),radial-gradient(ellipse at 92% 70%,color-mix(in srgb,var(--hi) 10%,transparent),transparent 38%)}
+.project-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
+.project-kicker{display:inline-flex;align-items:center;gap:.6rem;color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;margin-bottom:.8rem}
+.project-kicker:before{content:"";width:28px;height:2px;background:var(--hi)}
+.project-heading h2{margin-bottom:.65rem;letter-spacing:-.045em}
+.project-intro{max-width:50ch;color:var(--muted)}
+.project-total{font:800 clamp(2.4rem,6vw,4.4rem)/.9 var(--display);color:var(--accent);white-space:nowrap;letter-spacing:-.07em}
+.project-total small{display:block;font:600 .72rem var(--body);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:right;margin-top:.7rem}
+.project-filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1.6rem}
+.project-filter{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:.58rem 1rem;font:650 .82rem var(--body);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.project-filter:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+.project-filter.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.project-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem;align-items:stretch}
+.project-card{grid-column:span 6;min-width:0;min-height:clamp(270px,31vw,410px);position:relative;display:block;text-decoration:none;border-radius:23px;overflow:hidden;background:linear-gradient(135deg,var(--project-a),var(--project-b));isolation:isolate;box-shadow:0 15px 38px rgba(15,25,45,.12);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,opacity .25s}
+.project-card:nth-child(1),.project-card:nth-child(6){grid-column:span 7}
+.project-card:nth-child(2),.project-card:nth-child(7){grid-column:span 5}
+.project-card:nth-child(3),.project-card:nth-child(4),.project-card:nth-child(5){grid-column:span 4;min-height:clamp(245px,27vw,340px)}
+.project-card:nth-child(8){grid-column:span 6}
+.project-card:hover{transform:translateY(-7px);box-shadow:0 28px 55px -22px rgba(10,20,40,.42);z-index:2}
+.project-visual{position:absolute;inset:0;overflow:hidden;background:linear-gradient(130deg,var(--project-a),var(--project-b));z-index:-1}
+.project-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 42%);z-index:1;pointer-events:none}
+.project-visual:after{content:"";position:absolute;inset:20% 0 0;background:linear-gradient(180deg,rgba(8,14,30,0) 8%,rgba(8,14,30,.25) 42%,rgba(8,14,30,.92) 100%);pointer-events:none;z-index:1}
+.project-visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .5s}
+.project-card:hover .project-visual img{transform:scale(1.075);filter:saturate(1.12)}
 .project-visual.no-shot{display:grid;place-items:center}
-.project-visual.no-shot:before{content:attr(data-short);position:absolute;font:800 clamp(3rem,8vw,6rem)/1 var(--display);letter-spacing:-.08em;color:rgba(255,255,255,.82);z-index:1}
-.project-window{position:absolute;inset:9% 8% 8%;border:1px solid rgba(255,255,255,.55);border-radius:10px;background:rgba(255,255,255,.13);backdrop-filter:blur(2px);z-index:0;overflow:hidden}
-.project-window:before{content:"";display:block;height:12%;background:rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
-.project-window:after{content:"";position:absolute;left:8%;top:28%;width:58%;height:42%;border-radius:5px;background:rgba(255,255,255,.2);box-shadow:0 54px 0 -12px rgba(255,255,255,.16),100px 8px 0 -22px rgba(255,255,255,.25)}
-.project-number{position:absolute;top:1rem;left:1rem;z-index:2;padding:.42rem .7rem;border-radius:999px;background:rgba(12,18,34,.65);color:#fff;font-size:.76rem;font-weight:700;letter-spacing:.08em;backdrop-filter:blur(8px)}
-.project-open{position:absolute;right:1rem;bottom:1rem;z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#14213D;font-size:1.25rem;transform:translateY(8px);opacity:0;transition:opacity .25s,transform .25s}
+.project-visual.no-shot:before{content:"";position:absolute;inset:12%;border:1px solid rgba(255,255,255,.4);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.035));box-shadow:0 18px 45px rgba(0,0,0,.16);backdrop-filter:blur(5px);z-index:0}
+.project-visual.no-shot:after{content:attr(data-short);position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(4.5rem,10vw,8rem)/1 var(--display);letter-spacing:-.09em;color:rgba(255,255,255,.9);background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.2),transparent 32%);z-index:1}
+.project-window{position:absolute;inset:13% 13% 12%;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(3px);z-index:0;overflow:hidden}
+.project-window:before{content:"";display:block;height:13%;background:rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
+.project-window:after{content:"";position:absolute;left:8%;top:29%;width:54%;height:38%;border-radius:5px;background:rgba(255,255,255,.25);box-shadow:0 50px 0 -12px rgba(255,255,255,.16),100px 8px 0 -22px rgba(255,255,255,.24)}
+.project-number{position:absolute;top:1rem;left:1rem;z-index:3;padding:.48rem .75rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(10,16,30,.48);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.12em;backdrop-filter:blur(10px)}
+.project-open{position:absolute;right:1rem;top:1rem;z-index:3;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#14213D;font-size:1.25rem;transform:rotate(-35deg) scale(.8);opacity:0;transition:opacity .25s,transform .3s}
 .project-card:hover .project-open,.project-card:focus-visible .project-open{opacity:1;transform:none}
-.project-content{padding:1.35rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1}
-.project-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
-.project-type{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.project-year{font-size:.78rem;color:var(--muted)}
-.project-content h3{font:700 clamp(1.25rem,2.2vw,1.65rem)/1.15 var(--display);margin-bottom:.55rem}
-.project-content p{font-size:.94rem;color:var(--muted);line-height:1.65;flex:1}
-.project-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.05rem}
-.project-tags span{font-size:.75rem;font-weight:600;padding:.28rem .7rem;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
-.project-visit{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.15rem;font-size:.88rem;font-weight:700;color:var(--accent)}
-.project-visit span{transition:transform .2s}
-.project-card:hover .project-visit span{transform:translate(4px,-2px)}
-@media(max-width:720px){
- .project-heading{align-items:start;flex-direction:column;gap:.8rem;margin-bottom:1.5rem}
- .project-total{font-size:2rem}
- .project-total small{text-align:left;display:inline;margin-left:.4rem}
- .project-grid{grid-template-columns:1fr;gap:1rem}
- .project-card,.project-card:nth-child(n){grid-column:1}
- .project-content{padding:1.1rem 1.15rem 1.25rem}
- .project-visual{aspect-ratio:16/10}
- .project-open{opacity:1;transform:none;width:38px;height:38px}
+.project-content{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:1.35rem 1.45rem 1.4rem;color:#fff;display:flex;flex-direction:column}
+.project-meta{display:flex;align-items:center;gap:.7rem;margin-bottom:.55rem}
+.project-type{display:inline-flex;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:.32rem .65rem;backdrop-filter:blur(8px)}
+.project-year{font-size:.72rem;color:rgba(255,255,255,.78)}
+.project-content h3{font:800 clamp(1.45rem,2.7vw,2rem)/1.08 var(--display);letter-spacing:-.04em;margin:0 0 .45rem;color:#fff}
+.project-content p{font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.55;max-width:58ch;margin:0;max-height:0;opacity:0;overflow:hidden;transform:translateY(8px);transition:max-height .35s,opacity .3s,transform .3s}
+.project-card:hover .project-content p,.project-card:focus-visible .project-content p{max-height:90px;opacity:1;transform:none}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .3s}
+.project-card:hover .project-tags,.project-card:focus-visible .project-tags{max-height:60px;opacity:1}
+.project-tags span{font-size:.68rem;font-weight:650;padding:.25rem .58rem;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:999px;color:#fff}
+.project-visit{display:inline-flex;align-items:center;gap:.45rem;margin-top:.7rem;font-size:.8rem;font-weight:800;color:#fff}
+.project-visit span{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:rgba(255,255,255,.2);transition:transform .25s}
+.project-card:hover .project-visit span{transform:translate(3px,-2px)}
+.project-card.is-hidden{display:none}
+@media(max-width:760px){
+ #work{padding-block:3.5rem}
+ #work:before{inset:2% -1rem 0;border-radius:22px}
+ .project-heading{align-items:start;flex-direction:column;gap:.8rem;margin-bottom:1.35rem}
+ .project-total{font-size:2.3rem}
+ .project-total small{text-align:left;display:inline;margin-left:.45rem}
+ .project-filters{flex-wrap:nowrap;overflow-x:auto;padding:0 0 .4rem;margin-right:-1.25rem;scrollbar-width:none}
+ .project-filters::-webkit-scrollbar{display:none}
+ .project-filter{white-space:nowrap;flex:0 0 auto}
+ .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+ .project-card,.project-card:nth-child(n){grid-column:span 1;min-height:270px;border-radius:17px}
+ .project-card:nth-child(1),.project-card:nth-child(6),.project-card:nth-child(8){grid-column:span 2;min-height:310px}
+ .project-content{padding:1rem}
+ .project-content h3{font-size:1.25rem}
+ .project-content p{max-height:90px;opacity:1;transform:none;font-size:.78rem}
+ .project-tags{max-height:60px;opacity:1}
+ .project-tags span{font-size:.62rem}
+ .project-open{opacity:1;transform:none;width:36px;height:36px}
 }
-@media(prefers-reduced-motion:reduce){
- .project-card,.project-visual img,.project-open,.project-visit span{transition:none}
+@media(max-width:420px){
+ .project-grid{grid-template-columns:1fr}
+ .project-card,.project-card:nth-child(n),.project-card:nth-child(1),.project-card:nth-child(6),.project-card:nth-child(8){grid-column:1;min-height:285px}
 }
-
+@media(prefers-reduced-motion:reduce){.project-card,.project-visual img,.project-open,.project-content p,.project-tags{transition:none}}
 /* extra effects */
 #bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5}
 .prog{position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--hi));transform:scaleX(0);transform-origin:left;z-index:50}
@@ -304,6 +326,14 @@ body{overflow-x:clip}
           <p class="project-intro">A collection of websites across creative services, interiors, family heritage, manufacturing, e-commerce and business solutions.</p>
         </div>
         <div class="project-total">08<small>web projects</small></div>
+      </div>
+      <div class="project-filters" id="projectFilters" aria-label="Filter projects">
+        <button class="project-filter active" type="button" data-filter="all" aria-pressed="true">All projects <span>08</span></button>
+        <button class="project-filter" type="button" data-filter="creative" aria-pressed="false">Creative</button>
+        <button class="project-filter" type="button" data-filter="interior" aria-pressed="false">Interiors</button>
+        <button class="project-filter" type="button" data-filter="corporate" aria-pressed="false">Corporate</button>
+        <button class="project-filter" type="button" data-filter="commerce" aria-pressed="false">E-commerce</button>
+        <button class="project-filter" type="button" data-filter="services" aria-pressed="false">Services</button>
       </div>
       <div class="project-grid" id="projectGrid" aria-label="Selected projects"></div>
     </div>
@@ -539,14 +569,14 @@ body{overflow-x:clip}
    If a screenshot is not available yet, a branded visual placeholder is shown. */
 (function(){
   var projects = [
-    {name:"Shalom Graphics",type:"Creative & Branding",short:"SG",desc:"A creative services website presenting branding, print design, digital marketing creatives and web design.",tags:["Creative Services","Branding","Web Design"],url:"https://www.shalomgraphics.in/",shot:"images/projects/shalom-graphics.webp",a:"#263b75",b:"#6d8dff"},
-    {name:"Nestview Interiors",type:"Interior Design",short:"NI",desc:"A portfolio-led website showcasing residential and commercial interior design, renovation and construction services.",tags:["Interior Design","Project Gallery","Services"],url:"https://www.nestviewinterior.com/",shot:"images/projects/nestview-interiors.webp",a:"#76543d",b:"#d6a77b"},
-    {name:"Pathadan Family",type:"Heritage & Community",short:"PF",desc:"A family heritage website bringing together its history, family tree, legacy, gallery and community information.",tags:["Family Heritage","History","Content"],url:"https://www.pathadanfamily.com/",shot:"images/projects/pathadan-family.webp",a:"#315b4b",b:"#9abf91"},
-    {name:"Thinlac",type:"Manufacturing & Products",short:"TL",desc:"A product-focused website for a coatings manufacturer, presenting its product range, quality process and certifications.",tags:["Manufacturing","Product Catalogue","Corporate"],url:"https://www.thinlac.com/",shot:"images/projects/thinlac.webp",a:"#123b69",b:"#4ca4c7"},
-    {name:"AL-AAD Perfumes",type:"E-commerce",short:"AA",desc:"An online product catalogue for perfumes and lifestyle products, with product browsing and shopping features.",tags:["E-commerce","Product Catalogue","Shopping"],url:"https://www.alaadperfumes.in/",shot:"images/projects/alaad-perfumes.webp",a:"#6b3b24",b:"#d69b45"},
-    {name:"Noor Al Hayat",type:"Services & Corporate",short:"NH",desc:"A service website presenting pest control and professional cleaning solutions for residential and commercial spaces.",tags:["Service Website","Pest Control","Cleaning"],url:"https://www.nooralhayat.in/",shot:"images/projects/noor-al-hayat.webp",a:"#146b62",b:"#7bc6a4"},
-    {name:"Buy Smart Store",type:"WooCommerce Store",short:"BS",desc:"An online store featuring fashion, footwear, slides and gadgets, with category browsing and product shopping.",tags:["WordPress","WooCommerce","E-commerce"],url:"https://www.buysmartstore.in/",shot:"images/projects/buy-smart.webp",a:"#313b4e",b:"#8b9bb4"},
-    {name:"Talent Folder",type:"Business & Technology",short:"TF",desc:"A business support website presenting documentation, visa, technical, IT and technology services.",tags:["Business Website","IT Services","Corporate"],url:"https://talent-folder.com/",shot:"images/projects/talent-folder.webp",a:"#233d68",b:"#5f9cba"}
+    {name:"Shalom Graphics",type:"Creative & Branding",category:"creative",short:"SG",desc:"A creative services website presenting branding, print design, digital marketing creatives and web design.",tags:["Creative Services","Branding","Web Design"],url:"https://www.shalomgraphics.in/",shot:"images/projects/shalom-graphics.webp",a:"#263b75",b:"#6d8dff"},
+    {name:"Nestview Interiors",type:"Interior Design",category:"interior",short:"NI",desc:"A portfolio-led website showcasing residential and commercial interior design, renovation and construction services.",tags:["Interior Design","Project Gallery","Services"],url:"https://www.nestviewinterior.com/",shot:"images/projects/nestview-interiors.webp",a:"#76543d",b:"#d6a77b"},
+    {name:"Pathadan Family",type:"Heritage & Community",category:"corporate",short:"PF",desc:"A family heritage website bringing together its history, family tree, legacy, gallery and community information.",tags:["Family Heritage","History","Content"],url:"https://www.pathadanfamily.com/",shot:"images/projects/pathadan-family.webp",a:"#315b4b",b:"#9abf91"},
+    {name:"Thinlac",type:"Manufacturing & Products",category:"corporate",short:"TL",desc:"A product-focused website for a coatings manufacturer, presenting its product range, quality process and certifications.",tags:["Manufacturing","Product Catalogue","Corporate"],url:"https://www.thinlac.com/",shot:"images/projects/thinlac.webp",a:"#123b69",b:"#4ca4c7"},
+    {name:"AL-AAD Perfumes",type:"E-commerce",category:"commerce",short:"AA",desc:"An online product catalogue for perfumes and lifestyle products, with product browsing and shopping features.",tags:["E-commerce","Product Catalogue","Shopping"],url:"https://www.alaadperfumes.in/",shot:"images/projects/alaad-perfumes.webp",a:"#6b3b24",b:"#d69b45"},
+    {name:"Noor Al Hayat",type:"Services & Corporate",category:"services",short:"NH",desc:"A service website presenting pest control and professional cleaning solutions for residential and commercial spaces.",tags:["Service Website","Pest Control","Cleaning"],url:"https://www.nooralhayat.in/",shot:"images/projects/noor-al-hayat.webp",a:"#146b62",b:"#7bc6a4"},
+    {name:"Buy Smart Store",type:"WooCommerce Store",category:"commerce",short:"BS",desc:"An online store featuring fashion, footwear, slides and gadgets, with category browsing and product shopping.",tags:["WordPress","WooCommerce","E-commerce"],url:"https://www.buysmartstore.in/",shot:"images/projects/buy-smart.webp",a:"#313b4e",b:"#8b9bb4"},
+    {name:"Talent Folder",type:"Business & Technology",category:"services",short:"TF",desc:"A business support website presenting documentation, visa, technical, IT and technology services.",tags:["Business Website","IT Services","Corporate"],url:"https://talent-folder.com/",shot:"images/projects/talent-folder.webp",a:"#233d68",b:"#5f9cba"}
   ];
   var grid = document.getElementById("projectGrid");
   if(!grid) return;
@@ -554,6 +584,7 @@ body{overflow-x:clip}
   projects.forEach(function(p,i){
     var card = document.createElement("a");
     card.className = "project-card rv";
+    card.dataset.category = p.category;
     card.href = p.url;
     card.target = "_blank";
     card.rel = "noopener noreferrer";
@@ -643,6 +674,23 @@ body{overflow-x:clip}
   } else {
     cards.forEach(function(card){card.classList.add("in");});
   }
+
+  /* Category filters */
+  var filters = document.querySelectorAll("#projectFilters .project-filter");
+  filters.forEach(function(button){
+    button.addEventListener("click",function(){
+      var selected = button.dataset.filter;
+      filters.forEach(function(item){
+        var active = item === button;
+        item.classList.toggle("active",active);
+        item.setAttribute("aria-pressed",active ? "true" : "false");
+      });
+      cards.forEach(function(card){
+        var show = selected === "all" || card.dataset.category === selected;
+        card.classList.toggle("is-hidden",!show);
+      });
+    });
+  });
 })();
 </script>
 
